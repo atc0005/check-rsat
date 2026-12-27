@@ -170,43 +170,16 @@ func main() {
 		return
 	}
 
-	switch {
-	case !orgs.IsOKState():
-		logger.Debug().Msg("Problem sync plans detected")
+	state, summary := syncPlanSummary(orgs, cfg)
+	logger.Debug().Str("state", state).Msg(summary)
 
-		setPluginOutput(
-			orgs.ServiceState().Label,
-			fmt.Sprintf(
-				"%d problem sync plans detected for %s (evaluated %d orgs, %d sync plans)",
-				orgs.NumProblemPlans(),
-				cfg.Server,
-				orgs.NumOrgs(),
-				orgs.NumPlans(),
-			),
-			reports.SyncPlansVerboseReport(orgs, cfg, logger),
-			nil,
-			orgs,
-			cfg,
-			plugin,
-		)
-
-	default:
-		logger.Debug().Msg("No problems detected")
-
-		setPluginOutput(
-			nagios.StateOKLabel,
-			fmt.Sprintf(
-				"No sync plans with non-OK status detected for %s (evaluated %d orgs, %d sync plans)",
-				cfg.Server,
-				orgs.NumOrgs(),
-				orgs.NumPlans(),
-			),
-			reports.SyncPlansVerboseReport(orgs, cfg, logger),
-			nil,
-			orgs,
-			cfg,
-			plugin,
-		)
-	}
-
+	setPluginOutput(
+		state,
+		summary,
+		reports.SyncPlansVerboseReport(orgs, cfg, logger),
+		nil,
+		orgs,
+		cfg,
+		plugin,
+	)
 }

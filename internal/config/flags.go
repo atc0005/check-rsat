@@ -86,6 +86,12 @@ func (c *Config) handleFlagsConfig(appType AppType) error {
 		)
 
 	case appType.Plugin:
+		c.flagSet.Float64Var(
+			&c.WarningDisabledPercent,
+			WarningDisabledPercentFlagLong,
+			defaultWarningDisabledPercent,
+			warningDisabledPercentHelp,
+		)
 		c.flagSet.BoolVar(&c.ShowVerbose, VerboseFlagLong, defaultVerbose, verboseFlagHelp)
 		c.flagSet.IntVar(&c.timeout, TimeoutFlagShort, defaultPluginTimeout, pluginTimeoutFlagHelp+shorthandFlagSuffix)
 		c.flagSet.IntVar(&c.timeout, TimeoutFlagLong, defaultPluginTimeout, pluginTimeoutFlagHelp)

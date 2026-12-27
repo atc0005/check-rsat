@@ -109,7 +109,14 @@ func (c Config) validate(appType AppType) error {
 
 	case appType.Plugin:
 
-		// Placeholder for future plugin-specific validation.
+		if !(c.WarningDisabledPercent >= 0 && c.WarningDisabledPercent <= 100) {
+			return fmt.Errorf(
+				"%w: %s must be between 0 and 100, got %g",
+				ErrUnsupportedOption,
+				WarningDisabledPercentFlagLong,
+				c.WarningDisabledPercent,
+			)
+		}
 
 	}
 

@@ -16,6 +16,37 @@ import (
 	"github.com/atc0005/go-nagios"
 )
 
+// syncPlanSummary evaluates the collection without changing individual plan states.
+func syncPlanSummary(orgs rsat.Organizations, cfg *config.Config) (string, string) {
+	state := orgs.ServiceState().Label
+	total := orgs.NumPlans()
+	var problems []string
+	if state != nagios.StateOKLabel {
+		problems = append(problems, fmt.Sprintf("%d problem sync plans detected", orgs.NumProblemPlans()))
+	}
+
+	if total > 0 && cfg.WarningDisabledPercent < 100 {
+		disabled := orgs.NumPlansDisabled()
+		percent := 100 * float64(disabled) / float64(total)
+		if percent > cfg.WarningDisabledPercent {
+			if state == nagios.StateOKLabel {
+				state = nagios.StateWARNINGLabel
+			}
+			problems = append(problems, fmt.Sprintf(
+				"%d of %d sync plans disabled (over %g%%)",
+				disabled, total, cfg.WarningDisabledPercent,
+			))
+		}
+	}
+
+	summary := "No sync plans with non-OK status detected"
+	if len(problems) > 0 {
+		summary = strings.Join(problems, ", ")
+	}
+	return state, fmt.Sprintf("%s for %s (evaluated %d orgs, %d sync plans)",
+		summary, cfg.Server, orgs.NumOrgs(), total)
+}
+
 // setPluginOutput is a helper function used to set plugin output and state
 // values.
 func setPluginOutput(

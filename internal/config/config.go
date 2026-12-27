@@ -137,6 +137,10 @@ type Config struct {
 	// the version string and then immediately exit the application.
 	ShowVersion bool
 
+	// WarningDisabledPercent is the maximum percentage of disabled sync plans
+	// allowed across all organizations before the plugin reports a warning.
+	WarningDisabledPercent float64
+
 	// ShowVerbose is a flag indicating whether the user opted to display
 	// verbose details in the final plugin output.
 	ShowVerbose bool

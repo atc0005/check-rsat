@@ -42,8 +42,9 @@ const (
 
 // Plugin flags help text.
 const (
-	readLimitFlagHelp     string = "Limit in bytes used to help prevent abuse when reading input that could be larger than expected."
-	pluginTimeoutFlagHelp string = "Timeout value in seconds before plugin execution is abandoned and an error returned."
+	readLimitFlagHelp          string = "Limit in bytes used to help prevent abuse when reading input that could be larger than expected."
+	warningDisabledPercentHelp string = "Warn when the percentage of disabled sync plans across all organizations exceeds this value (0 to 100)."
+	pluginTimeoutFlagHelp      string = "Timeout value in seconds before plugin execution is abandoned and an error returned."
 )
 
 // shorthandFlagSuffix is appended to short flag help text to emphasize that
@@ -73,6 +74,7 @@ const (
 	CACertificateFlagLong          string = "ca-cert"
 	PermitTLSRenegotiationFlagLong string = "permit-tls-renegotiation"
 	OmitOKSyncPlansFlagLong        string = "omit-ok"
+	WarningDisabledPercentFlagLong string = "warning-disabled-percent"
 	InspectorOutputFormatFlagLong  string = "output-format"
 )
 
@@ -110,6 +112,8 @@ const (
 	// of 20 results per-page in an effort to support most Red Hat Satellite
 	// instances "out of the box".
 	defaultPerPageLimit int = 30
+
+	defaultWarningDisabledPercent float64 = 100
 
 	defaultInspectorOutputFormat string = InspectorOutputFormatPrettyTable
 )

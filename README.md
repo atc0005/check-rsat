@@ -140,6 +140,10 @@ overall status).
     These plans are effectively disabled until a sysadmin takes action to
     resolve the issue (e.g., create a new recurring logic & associate it with
     the sync plan).
+  - Set `--warning-disabled-percent 25` to warn if more than 25% of all sync
+    plans are disabled. One disabled plan out of four is within this limit.
+    Two out of four trigger a WARNING. The plugin counts plans across all
+    organizations and skips this check if there are no plans.
 
 ### `lssp`
 
@@ -319,6 +323,7 @@ binaries.
 | `read-limit`               | No       | `1048576` | No     | *valid whole number of bytes*                                           | Limit in bytes used to help prevent abuse when reading input that could be larger than expected. The default value is nearly 4x the largest observed (formatted) feed size.                                                                                                                      |
 | `page-limit`               | No       | `50`      | No     | *valid whole number*                                                    | Overrides the default pagination limit for API calls. Red Hat Satellite API defaults to a per-page limit of 20 results, our default is higher.                                                                                                                                                   |
 | `verbose`                  | No       | `false`   | No     | `true`, `false`                                                         | Whether to display verbose details in the final plugin output.                                                                                                                                                                                                                                   |
+| `warning-disabled-percent` | No       | `100`     | No     | *number from 0 to 100*                                                  | Warn when the percentage of disabled sync plans exceeds this limit. Set to 0 to warn on any disabled plan. The default of 100 leaves the check off.                                                                                                                                              |
 | `server`                   | Yes      | *empty*   | No     | *fully-qualified domain name or IP Address*                             | The Red Hat Satellite server FQDN or IP Address.                                                                                                                                                                                                                                                 |
 | `username`                 | Yes      | *empty*   | No     | *valid user account*                                                    | The valid user for the given Red Hat Satellite server.                                                                                                                                                                                                                                           |
 | `password`                 | Yes      | *empty*   | No     | *valid password or personal access token*                               | The valid password or personal access token for the specified user.                                                                                                                                                                                                                              |
